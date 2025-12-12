@@ -1,0 +1,14 @@
+<h2 mat-dialog-title>Delete User</h2>
+<mat-dialog-content>
+  Would you like to delete user
+  <span class="font-semibold text-red-500">{{ data }}</span
+  > ?
+</mat-dialog-content>
+<mat-dialog-actions>
+  <div class="flex gap-4">
+    <button (click)="closeDialog('NO')" class="text-sm px-2 py-1 rounded-lg hover:bg-blue-500 hover:text-white cursor-pointer">No</button>
+    <button (click)="closeDialog('YES')" cdkFocusInitial class="text-sm px-2 py-1 rounded-lg bg-red-500 hover:bg-red-700 text-white cursor-pointer">
+      Delete
+    </button>
+  </div>
+</mat-dialog-actions>

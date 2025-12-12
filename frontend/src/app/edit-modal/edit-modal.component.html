@@ -1,0 +1,66 @@
+<h2 mat-dialog-title>Edit User</h2>
+
+<mat-dialog-content class="space-y-4">
+  <form [formGroup]="form">
+    <div class="flex flex-col">
+      <label for="name" class="text-gray-600 text-sm">Name</label>
+      <input
+        id="name"
+        type="text"
+        class="border rounded px-3 py-2"
+        formControlName="name"
+      />
+    </div>
+
+    <div class="flex flex-col">
+      <label for="email" class="text-gray-600 text-sm">Email</label>
+      <input
+        id="email"
+        type="email"
+        class="border rounded px-3 py-2"
+        formControlName="email"
+      />
+    </div>
+
+    <div class="flex flex-col">
+      <label for="age" class="text-gray-600 text-sm">Age</label>
+      <input
+        id="age"
+        type="number"
+        class="border rounded px-3 py-2"
+        formControlName="age"
+      />
+    </div>
+
+    <div class="flex flex-col">
+      <label for="address" class="text-gray-600 text-sm">Address</label>
+      <input
+        id="address"
+        type="text"
+        class="border rounded px-3 py-2"
+        formControlName="address"
+      />
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <div class="flex gap-4">
+    <button
+      mat-dialog-close
+      mat-button
+      class="bg-red-500 px-2 py-1 rounded-lg text-white hover:bg-red-700 cursor-pointer"
+    >
+      Cancel
+    </button>
+    <button
+      mat-button
+      color="primary"
+      (click)="save()"
+      class="bg-blue-500 px-2 py-1 rounded-lg text-white hover:bg-blue-700 cursor-pointer disabled:cursor-not-allowed disabled:bg-gray-500"
+      [disabled]="!hasChanges() || form.invalid"
+    >
+      Update
+    </button>
+  </div>
+</mat-dialog-actions>

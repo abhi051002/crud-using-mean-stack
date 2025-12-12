@@ -1,0 +1,81 @@
+<h2 mat-dialog-title>Add New User</h2>
+
+<mat-dialog-content class="space-y-4">
+  <form [formGroup]="form">
+    <div class="flex flex-col mb-4">
+      <label for="name" class="text-gray-600 text-sm mb-1">Name</label>
+      <input
+        id="name"
+        type="text"
+        class="border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        formControlName="name"
+        placeholder="Enter name"
+      />
+      @if (form.get('name')?.invalid && form.get('name')?.touched) {
+      <span class="text-red-500 text-xs mt-1">Name is required</span>
+      }
+    </div>
+
+    <div class="flex flex-col mb-4">
+      <label for="email" class="text-gray-600 text-sm mb-1">Email</label>
+      <input
+        id="email"
+        type="email"
+        class="border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        formControlName="email"
+        placeholder="Enter email"
+      />
+      @if (form.get('email')?.invalid && form.get('email')?.touched) {
+      <span class="text-red-500 text-xs mt-1">Valid email is required</span>
+      }
+    </div>
+
+    <div class="flex flex-col mb-4">
+      <label for="age" class="text-gray-600 text-sm mb-1">Age</label>
+      <input
+        id="age"
+        type="number"
+        class="border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        formControlName="age"
+        placeholder="Enter age"
+      />
+      @if (form.get('age')?.invalid && form.get('age')?.touched) {
+      <span class="text-red-500 text-xs mt-1">Age must be greater than 0</span>
+      }
+    </div>
+
+    <div class="flex flex-col mb-4">
+      <label for="address" class="text-gray-600 text-sm mb-1">Address</label>
+      <input
+        id="address"
+        type="text"
+        class="border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        formControlName="address"
+        placeholder="Enter address"
+      />
+      @if (form.get('address')?.invalid && form.get('address')?.touched) {
+      <span class="text-red-500 text-xs mt-1">Address is required</span>
+      }
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <div class="flex gap-4">
+    <button
+      mat-dialog-close
+      mat-button
+      class="bg-gray-500 px-4 py-2 rounded-lg text-white hover:bg-gray-600 cursor-pointer"
+    >
+      Cancel
+    </button>
+    <button
+      mat-button
+      (click)="save()"
+      [disabled]="form.invalid"
+      class="bg-blue-500 px-4 py-2 rounded-lg text-white hover:bg-blue-700 cursor-pointer disabled:bg-gray-400 disabled:cursor-not-allowed"
+    >
+      Add User
+    </button>
+  </div>
+</mat-dialog-actions>
